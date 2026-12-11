@@ -24,6 +24,30 @@
           "value": "该猜想确定可分排列中无不动点排列的极限比例。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive cutoff keeps the empty permutation outside the limit's queried lengths. At length one the denominator is one and the numerator is zero, and lengths below four avoid both patterns.",
+        "correspondence": {
+          "conclusion": "For each positive real tolerance, the real proportion has distance from zero strictly less than the tolerance at every length beyond a positive cutoff.",
+          "correspondence": "The one-based and zero-based carriers agree by shifting both positions and values. This preserves fixed points and ranks, and the corresponding finite subtype counts give the real proportion.",
+          "definitions": "Page one defines a derangement and specifies its separable count. Page two defines the total separable count and the two avoided patterns.",
+          "hypotheses": "The combinatorial counts have positive integer length. Every positive tolerance is used in the limit definition. Existence of the limit is part of the claim.",
+          "reviewer": "site-review-oJyJUhyce5LI0ySoyReA_zKoXL7Q_mu_NAMHGlFqqqk",
+          "scope": "The target captures the full unconditional assertion of Conjecture Fifteen for the class of all separable permutations.",
+          "source_statement": "The first arXiv version of Enumerating separable derangements states on page twelve in Conjecture Fifteen that the ratio of the two counts tends to zero."
+        },
+        "dependencies": "The frozen file uses Mathlib for finite permutation types, natural cardinality and real arithmetic. The asserted limit is the proof obligation.",
+        "domains": "Lengths and cutoffs are natural numbers, indices are elements of the finite set of the given length, and tolerances and quotients are real.",
+        "evidence": {
+          "audit_sha256": "73d8553e5c5ab1c0499209af7ffecf6b078ecb7794ab5203402002eab1eaf326",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06678a68df0104e3725163e18cb9d837d2602da0210eedd2c4b0beb51506f9a5"
+        },
+        "nonvacuity": "The identity at each length proves that the denominator is positive. For every positive cutoff the tail has that cutoff and all larger lengths.",
+        "preparer": "site-publication-d4980d399fb7752d47e180ca3844801741218994",
+        "reviewer": "site-review-oJyJUhyce5LI0ySoyReA_zKoXL7Q_mu_NAMHGlFqqqk",
+        "source_sha256": "5157a7342915d0aed27105f19c2ad38b745ebda5f73a54567c42429418dc5030",
+        "target_digest": "5bf4701d356915930c008ee7f5825fb824e3637bbf6fa522dfd724e40152095e"
+      },
       "source": {
         "authors": [
           "Robert Dougherty-Bliss",
@@ -37,7 +61,7 @@
         "revision": "d4980d399fb7752d47e180ca3844801741218994",
         "sha256": "5157a7342915d0aed27105f19c2ad38b745ebda5f73a54567c42429418dc5030"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bf4701d356915930c008ee7f5825fb824e3637bbf6fa522dfd724e40152095e"
     }
   }
