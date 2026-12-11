@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lengths one through three have no increasing quadruple. The extension of the definition to length zero is outside the final positive tail.",
+      "clause": "separable-permutations",
+      "conclusion": "For the positions i, j, k and l the first chain gives ranks two, four, one, three and the second gives three, one, four, two.",
+      "definitions": "Adding one to both positions and values identifies the zero-based Fin carrier with the paper's one-based set and preserves all strict comparisons.",
+      "dependencies": "The definition uses strict order on finite indices and their images. The rank encoding follows from these comparisons alone.",
+      "hypotheses": "The carrier is a permutation of one finite ordered set, so its images are distinct and their relative ranks are well defined.",
+      "nonvacuity": "The identity has increasing images in the order of the positions, giving the pattern one, two, three, four on every eligible quadruple.",
+      "quantifiers": "For each length and each candidate permutation, the negated existential excludes every increasing quadruple of positions witnessing either pattern.",
+      "scope_and_credit": "Page two of Enumerating separable derangements explicitly identifies separable permutations with avoidance of these two classical patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the unique permutation fixes its element and the numerator is zero. The positive cutoff keeps length zero outside the tail.",
+      "clause": "derangements",
+      "conclusion": "The resulting predicate selects exactly the separable permutations with no fixed points, as required for the numerator.",
+      "definitions": "The Lean condition compares the image of an index with the index itself, which encodes the paper's definition of a derangement.",
+      "dependencies": "The common shift of positions and values is injective, so equality and inequality with the position agree in the two index conventions.",
+      "hypotheses": "The conjunction retains separability and applies the fixed-point condition within that class at the same length.",
+      "nonvacuity": "The length-two transposition is a separable derangement because it swaps both indices and is too short to contain either forbidden pattern.",
+      "quantifiers": "The fixed-point test ranges over every position in the same permutation, so a single fixed point excludes that permutation from the numerator.",
+      "scope_and_credit": "Page one defines derangements by the absence of fixed points and Theorem One there identifies the counted family as separable derangements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the denominator is one and the numerator is zero. The ratio formulation concerns the positive-length tail.",
+      "clause": "counts",
+      "conclusion": "The cardinalities agree with the paper's total number of separable permutations and total number of separable derangements.",
+      "definitions": "The cardinalities count the subtype of all separable permutations and the subtype selected by the additional derangement predicate.",
+      "dependencies": "The Fin carrier and permutation equivalence type supply the finite sets counted by Nat.card. Subtype witnesses encode membership.",
+      "hypotheses": "The ambient permutation type is finite, and each subtype selects permutations by a proposition about that permutation.",
+      "nonvacuity": "The identity lies in the denominator at every length and the length-two transposition gives a nonempty numerator at that length.",
+      "quantifiers": "Both natural-number counts are formed independently at each length, and the same length supplies the numerator and the denominator.",
+      "scope_and_credit": "Theorem One on page one supplies the numerator definition and page two names the denominator as the number of separable permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive lengths below four, the identity belongs to the subtype because no four increasing positions exist.",
+      "clause": "positive-denominator",
+      "conclusion": "The natural count is strictly positive and remains positive after the real cast, so the real division has the usual ratio semantics.",
+      "definitions": "The denominator is the cardinality of the finite subtype of permutations avoiding both of the specified patterns.",
+      "dependencies": "Identity permutation, preservation of index order, and positivity of a nonempty finite cardinality suffice for this claim.",
+      "hypotheses": "The positivity claim follows from an explicit member of the subtype. The limit has the same domain of positive lengths beyond its cutoff.",
+      "nonvacuity": "At every larger length an increasing quadruple of positions maps to the same increasing quadruple under the identity.",
+      "quantifiers": "For every positive integer length, the identity on the carrier contributes an element to the denominator subtype.",
+      "scope_and_credit": "The paper includes the identity in the separable class on page one. The frozen manuscript makes the resulting denominator positivity explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff can always be raised to one. The finitely many lengths below any chosen positive cutoff have no effect on the limit.",
+      "clause": "limit-zero",
+      "conclusion": "The strict eventual error bound is precisely convergence of the separable derangement proportion to zero.",
+      "definitions": "The absolute value of the real quotient is its distance from zero. The real casts ensure division measures a proportion.",
+      "dependencies": "The conclusion uses the two defined counts and real division and absolute value. It places the complete convergence claim in the target.",
+      "hypotheses": "The only premise on the tolerance is strict positivity. The positive cutoff restricts lengths and the denominator is positive by the identity.",
+      "nonvacuity": "The positive denominator and finite counts define a real quotient throughout the positive tail, which contains the cutoff and every larger integer.",
+      "quantifiers": "Every positive real tolerance has a positive natural cutoff, after which every natural length must satisfy the same strict error bound.",
+      "scope_and_credit": "The four authors of Enumerating separable derangements give the unconditional zero-limit assertion as Conjecture Fifteen on page twelve. Vincent Vatter poses the earlier conditional question in his second arXiv version on page seventeen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06678a68df0104e3725163e18cb9d837d2602da0210eedd2c4b0beb51506f9a5",
+  "repository": "lean4human/L4H-20261211-190044-0A5C-VanishingProportionOfDerangementsAmongSeparablePermutations",
+  "reviewer_operation": "site-review-oJyJUhyce5LI0ySoyReA_zKoXL7Q_mu_NAMHGlFqqqk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the full assertion of Conjecture Fifteen with both counting definitions from pages one and two. Every mathematical clause has a contiguous manuscript and Lean anchor, including the defined permutation class, the fixed-point restriction, the paired counts, the identity witness for denominator positivity, and unconditional convergence of the proportion to zero.",
+  "source_digest": "5157a7342915d0aed27105f19c2ad38b745ebda5f73a54567c42429418dc5030",
+  "target_id": "proposition"
+}

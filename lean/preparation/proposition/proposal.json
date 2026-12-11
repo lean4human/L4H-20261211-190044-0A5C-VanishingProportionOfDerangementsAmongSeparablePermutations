@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, write $[n]=\\{1,\\ldots,n\\}$. A permutation $\\sigma$ of $[n]$ is separable if it avoids both patterns $2413$ and $3142$. A pattern occurs when four increasing positions have images in the relative order given by that pattern.",
+      "id": "separable-permutations",
+      "lean_fragment": "let separable (n : ℕ) (perm : Equiv.Perm (Fin n)) : Prop :=\n    ¬ (∃ i j k l : Fin n,\n      i < j ∧ j < k ∧ k < l ∧\n        ((perm k < perm i ∧ perm i < perm l ∧ perm l < perm j) ∨\n          (perm j < perm l ∧ perm l < perm i ∧ perm i < perm k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A derangement is a permutation satisfying $\\sigma(i)\\ne i$ for every $i\\in[n]$.",
+      "id": "derangements",
+      "lean_fragment": "separable n perm ∧ ∀ i : Fin n, perm i ≠ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_n$ be the number of separable permutations of $[n]$, and let $b_n$ be the number of these that are derangements.",
+      "id": "counts",
+      "lean_fragment": "let s (n : ℕ) : ℕ :=\n    Nat.card {perm : Equiv.Perm (Fin n) // separable n perm}\n  let b (n : ℕ) : ℕ :=\n    Nat.card {perm : Equiv.Perm (Fin n) // separable n perm ∧ ∀ i : Fin n, perm i ≠ i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity permutation is separable, so $s_n>0$ for every positive integer $n$.",
+      "id": "positive-denominator",
+      "lean_fragment": "let s (n : ℕ) : ℕ :=\n    Nat.card {perm : Equiv.Perm (Fin n) // separable n perm}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that\n$$\n\\lim_{n\\to\\infty}\\frac{b_n}{s_n}=0.\n$$",
+      "id": "limit-zero",
+      "lean_fragment": "∀ epsilon : ℝ, 0 < epsilon →\n    ∃ cutoff : ℕ, 0 < cutoff ∧ ∀ n : ℕ, cutoff ≤ n →\n      abs ((b n : ℝ) / (s n : ℝ)) < epsilon",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4980d399fb7752d47e180ca3844801741218994",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts separable permutations and their fixed-point-free members at each length, then expresses convergence of their proportion to zero by an eventual bound for every positive tolerance.",
+      "credit": "Robert Dougherty-Bliss, Alejandro B. Galván, Michaela Polley, and David Shuster state Conjecture Fifteen in Enumerating separable derangements. On page seventeen of the second arXiv version of his preprint, Vincent Vatter earlier asked what the limiting proportion is, assuming the limit exists.",
+      "motivation": "The first arXiv version bounds the proportion and identifies the common exponential growth rate of the two counts. The conjecture asks whether that proportion tends to zero.",
+      "statement": "For each positive integer $n$, write $[n]=\\{1,\\ldots,n\\}$. A permutation $\\sigma$ of $[n]$ is separable if it avoids both patterns $2413$ and $3142$. A pattern occurs when four increasing positions have images in the relative order given by that pattern. A derangement is a permutation satisfying $\\sigma(i)\\ne i$ for every $i\\in[n]$.\n\nLet $s_n$ be the number of separable permutations of $[n]$, and let $b_n$ be the number of these that are derangements. The conjecture asserts that\n$$\n\\lim_{n\\to\\infty}\\frac{b_n}{s_n}=0.\n$$",
+      "title": "The proportion of derangements among separable permutations tends to zero"
+    },
+    "zh": {
+      "contribution": "形式化命题按长度分别统计全体可分排列及其中无不动点的排列，并用每个正误差容限最终都成立的严格界表达比例趋于零。",
+      "credit": "Robert Dougherty-Bliss、Alejandro B. Galván、Michaela Polley 和 David Shuster 在《可分错排的计数》中提出第十五猜想。Vincent Vatter 在其预印本第二版第十七页先前询问在极限存在的前提下该比例的极限值。",
+      "motivation": "论文第一版给出了错排比例的界，并确定两类计数有相同的指数增长率。猜想进一步询问这一比例是否趋于零。",
+      "statement": "对每个正整数 $n$，记 $[n]=\\{1,\\ldots,n\\}$。若 $[n]$ 上的排列 $\\sigma$ 同时避免模式 $2413$ 和 $3142$，则称它为可分排列。若四个递增位置上的像与某个模式具有相同的相对次序，则该模式在排列中出现。若对每个 $i\\in[n]$ 都有 $\\sigma(i)\\ne i$，则称 $\\sigma$ 为错排。\n\n令 $s_n$ 为 $[n]$ 上可分排列的总数，$b_n$ 为其中错排的个数。猜想断言\n$$\n\\lim_{n\\to\\infty}\\frac{b_n}{s_n}=0.\n$$",
+      "title": "可分排列中错排的比例趋于零"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190044-0A5C-VanishingProportionOfDerangementsAmongSeparablePermutations",
+  "review_scope": {
+    "boundary_cases": "The positive cutoff keeps the empty permutation outside the limit's queried lengths. At length one the denominator is one and the numerator is zero, and lengths below four avoid both patterns.",
+    "correspondence": {
+      "conclusion": "For each positive real tolerance, the real proportion has distance from zero strictly less than the tolerance at every length beyond a positive cutoff.",
+      "correspondence": "The one-based and zero-based carriers agree by shifting both positions and values. This preserves fixed points and ranks, and the corresponding finite subtype counts give the real proportion.",
+      "definitions": "Page one defines a derangement and specifies its separable count. Page two defines the total separable count and the two avoided patterns.",
+      "hypotheses": "The combinatorial counts have positive integer length. Every positive tolerance is used in the limit definition. Existence of the limit is part of the claim.",
+      "reviewer": "site-review-oJyJUhyce5LI0ySoyReA_zKoXL7Q_mu_NAMHGlFqqqk",
+      "scope": "The target captures the full unconditional assertion of Conjecture Fifteen for the class of all separable permutations.",
+      "source_statement": "The first arXiv version of Enumerating separable derangements states on page twelve in Conjecture Fifteen that the ratio of the two counts tends to zero."
+    },
+    "dependencies": "The frozen file uses Mathlib for finite permutation types, natural cardinality and real arithmetic. The asserted limit is the proof obligation.",
+    "domains": "Lengths and cutoffs are natural numbers, indices are elements of the finite set of the given length, and tolerances and quotients are real.",
+    "nonvacuity": "The identity at each length proves that the denominator is positive. For every positive cutoff the tail has that cutoff and all larger lengths.",
+    "preparer": "site-publication-d4980d399fb7752d47e180ca3844801741218994",
+    "reviewer": "site-review-oJyJUhyce5LI0ySoyReA_zKoXL7Q_mu_NAMHGlFqqqk",
+    "source_sha256": "5157a7342915d0aed27105f19c2ad38b745ebda5f73a54567c42429418dc5030",
+    "target_digest": "5bf4701d356915930c008ee7f5825fb824e3637bbf6fa522dfd724e40152095e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Dougherty-Bliss",
+      "Alejandro B. Galván",
+      "Michaela Polley",
+      "David Shuster"
+    ],
+    "locator": "Section Seven, page twelve, Conjecture Fifteen",
+    "path": "README.md",
+    "prior_credit": "Vincent Vatter asked for the limiting proportion under the assumption that the limit exists in Question Four dot Five of the second version of his permutation patterns preprint, as quoted in Section Six of Enumerating separable derangements.",
+    "revision": "d4980d399fb7752d47e180ca3844801741218994",
+    "sha256": "5157a7342915d0aed27105f19c2ad38b745ebda5f73a54567c42429418dc5030"
+  },
+  "source_digest": "5157a7342915d0aed27105f19c2ad38b745ebda5f73a54567c42429418dc5030",
+  "sources": {
+    "README.md": {
+      "sha256": "5157a7342915d0aed27105f19c2ad38b745ebda5f73a54567c42429418dc5030"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let separable (n : ℕ) (perm : Equiv.Perm (Fin n)) : Prop :=\n    ¬ (∃ i j k l : Fin n,\n      i < j ∧ j < k ∧ k < l ∧\n        ((perm k < perm i ∧ perm i < perm l ∧ perm l < perm j) ∨\n          (perm j < perm l ∧ perm l < perm i ∧ perm i < perm k)))\n  let s (n : ℕ) : ℕ :=\n    Nat.card {perm : Equiv.Perm (Fin n) // separable n perm}\n  let b (n : ℕ) : ℕ :=\n    Nat.card {perm : Equiv.Perm (Fin n) // separable n perm ∧ ∀ i : Fin n, perm i ≠ i}\n  ∀ epsilon : ℝ, 0 < epsilon →\n    ∃ cutoff : ℕ, 0 < cutoff ∧ ∀ n : ℕ, cutoff ≤ n →\n      abs ((b n : ℝ) / (s n : ℝ)) < epsilon\n",
+    "state": "preparing",
+    "target_digest": "5bf4701d356915930c008ee7f5825fb824e3637bbf6fa522dfd724e40152095e"
+  },
+  "target_id": "proposition"
+}
